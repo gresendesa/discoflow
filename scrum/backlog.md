@@ -87,7 +87,7 @@ owner: "gresendesa"
 created_at: 2026-06-16
 updated_at: 2026-06-16
 item_status: done
-items: [B-001]
+items: [B-001, B-002]
 tags: [backlog, done]
 ```
 
@@ -109,6 +109,24 @@ tags: [backlog, documentation, seller, typescript, discord]
 
 Detailed backlog item URI: `backlog/B-001.md#backlog.item.B-001`
 
+### B-002 - Refinar especificacao publica do pacote
+
+```yaml
+section: backlog.synthetic-summary.done.B-002
+id: B-002
+title: Refinar especificacao publica do pacote
+status: done
+po_priority: 1
+risk: high
+detail_file: scrum/backlog/B-002.md
+owner: "gresendesa"
+created_at: 2026-06-16
+updated_at: 2026-06-16
+tags: [backlog, specification, package, typescript, discord, cli, security]
+```
+
+[@ref: B-002 details](backlog/B-002.md#backlog.item.B-002)
+
 ### Pending
 
 ```yaml
@@ -119,11 +137,27 @@ owner: "gresendesa"
 created_at: 2026-06-16
 updated_at: 2026-06-16
 item_status: pending
-items: []
+items: [B-003]
 tags: [backlog, pending]
 ```
 
-No items registered.
+### B-003 - Criar MVP TypeScript evolutivo do pacote
+
+```yaml
+section: backlog.synthetic-summary.pending.B-003
+id: B-003
+title: Criar MVP TypeScript evolutivo do pacote
+status: todo
+po_priority:
+risk: high
+detail_file: scrum/backlog/B-003.md
+owner: "gresendesa"
+created_at: 2026-06-16
+updated_at: 2026-06-16
+tags: [backlog, mvp, implementation, typescript, discord, cli, security, tests]
+```
+
+[@ref: B-003 details](backlog/B-003.md#backlog.item.B-003)
 
 ### Planned
 

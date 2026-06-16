@@ -67,7 +67,7 @@ status: active
 owner: "gresendesa"
 created_at: 2026-06-16
 updated_at: 2026-06-16
-sprints: [SPR-2026-01]
+sprints: [SPR-2026-01, SPR-2026-02]
 tags: [sprints, registry]
 ```
 
@@ -89,6 +89,25 @@ tags: [sprints, done, documentation, seller]
 ```
 
 [@ref: SPR-2026-01 details](sprints/SPR-2026-01.md#sprint.SPR-2026-01)
+
+### SPR-2026-02 - Especificacao publica do pacote
+
+```yaml
+section: sprints.SPR-2026-02
+sprint_id: SPR-2026-02
+title: Especificacao publica do pacote
+status: done
+focus: Refinar a especificacao publica do pacote TypeScript para criadores de bots Discord.
+po_priority_summary: B-002 has PO Priority 1.
+sprint_risk: high
+detail_file: scrum/sprints/SPR-2026-02.md
+owner: "gresendesa"
+created_at: 2026-06-16
+updated_at: 2026-06-16
+tags: [sprints, done, specification, package, typescript, discord]
+```
+
+[@ref: SPR-2026-02 details](sprints/SPR-2026-02.md#sprint.SPR-2026-02)
 
 ### SPR-YYYY-NN Template
 
