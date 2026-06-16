@@ -1,0 +1,8 @@
+import { defineMiddleware } from "discoflow";
+
+export const {{ component.camel }}Middleware = defineMiddleware({
+  name: "{{ component.kebab }}",
+  async onReceive(ctx, next) {
+    return next();
+  }
+});

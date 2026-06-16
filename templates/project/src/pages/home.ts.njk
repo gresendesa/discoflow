@@ -1,0 +1,13 @@
+import { definePage } from "discoflow";
+
+export const homePage = definePage({
+  name: "home",
+  async handle(ctx) {
+    return ctx.page("home", {
+      greeting: `Hello from ${ctx.config?.application.name ?? "discoflow"}`
+    });
+  },
+  render(ctx, data) {
+    return ctx.response.message(data.greeting);
+  }
+});

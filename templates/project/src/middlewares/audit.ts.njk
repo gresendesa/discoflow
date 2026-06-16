@@ -1,0 +1,13 @@
+import { defineMiddleware } from "discoflow";
+
+export const auditMiddleware = defineMiddleware({
+  name: "audit",
+  async onReceive(ctx, next) {
+    ctx.logger.info("interaction received", {
+      interactionId: ctx.interaction.id,
+      type: ctx.interaction.type
+    });
+
+    return next();
+  }
+});

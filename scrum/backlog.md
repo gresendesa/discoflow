@@ -72,6 +72,7 @@ groups:
   - pending
   - planned
   - doing
+  - review
 tags: [summary, backlog]
 ```
 
@@ -153,27 +154,11 @@ owner: "gresendesa"
 created_at: 2026-06-16
 updated_at: 2026-06-16
 item_status: planned
-items: [B-003]
+items: []
 tags: [backlog, planned]
 ```
 
-### B-003 - Criar MVP TypeScript evolutivo do pacote discoflow
-
-```yaml
-section: backlog.synthetic-summary.planned.B-003
-id: B-003
-title: Criar MVP TypeScript evolutivo do pacote discoflow
-status: planned
-po_priority: 1
-risk: high
-detail_file: scrum/backlog/B-003.md
-owner: "gresendesa"
-created_at: 2026-06-16
-updated_at: 2026-06-16
-tags: [backlog, mvp, implementation, typescript, discord, cli, security, tests, discoflow]
-```
-
-[@ref: B-003 details](backlog/B-003.md#backlog.item.B-003)
+No items registered.
 
 ### Doing
 
@@ -190,6 +175,38 @@ tags: [backlog, doing]
 ```
 
 No items registered.
+
+### Review
+
+```yaml
+section: backlog.synthetic-summary.review
+title: Backlog Items In Review
+status: active
+owner: "gresendesa"
+created_at: 2026-06-16
+updated_at: 2026-06-16
+item_status: review
+items: [B-003]
+tags: [backlog, review]
+```
+
+### B-003 - Criar MVP TypeScript evolutivo do pacote discoflow
+
+```yaml
+section: backlog.synthetic-summary.review.B-003
+id: B-003
+title: Criar MVP TypeScript evolutivo do pacote discoflow
+status: review
+po_priority: 1
+risk: high
+detail_file: scrum/backlog/B-003.md
+owner: "gresendesa"
+created_at: 2026-06-16
+updated_at: 2026-06-16
+tags: [backlog, mvp, implementation, typescript, discord, cli, security, tests, discoflow]
+```
+
+[@ref: B-003 details](backlog/B-003.md#backlog.item.B-003)
 
 ## Synthetic Template for New Items
 

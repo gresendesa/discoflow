@@ -1,0 +1,10 @@
+import type { Sender } from "discoflow";
+
+export const {{ component.camel }}Sender: Sender = {
+  name: "{{ component.kebab }}",
+  async send(response) {
+    for (const message of response.messages) {
+      console.log(message.content);
+    }
+  }
+};

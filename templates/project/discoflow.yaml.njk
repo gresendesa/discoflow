@@ -1,0 +1,13 @@
+discord:
+  token: ${DISCORD_TOKEN}
+  clientId: ${DISCORD_CLIENT_ID}
+  guildId: ${DISCORD_GUILD_ID}
+  intents:
+    - Guilds
+    - GuildMessages
+
+application:
+  name: {{ project.title }}
+  defaultLocale: en
+  environment: ${APP_ENV}
+  logLevel: info

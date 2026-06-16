@@ -1,0 +1,69 @@
+{
+  "name": "discoflow",
+  "version": "0.1.0",
+  "description": "TypeScript framework and scaffolding CLI for Discord bots.",
+  "type": "module",
+  "bin": {
+    "discoflow": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js"
+    },
+    "./adapters/discord": {
+      "types": "./dist/adapters/discord/index.d.ts",
+      "import": "./dist/adapters/discord/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "discoflow": "node dist/cli/index.js",
+    "discoflow:src": "tsx src/cli/index.ts"
+  },
+  "keywords": [
+    "discord",
+    "discord.js",
+    "bot",
+    "typescript",
+    "scaffold",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.26.4",
+    "dotenv": "^16.4.7",
+    "nunjucks": "^3.2.4",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@rolldown/binding-linux-x64-gnu": "^1.1.1",
+    "@types/node": "^25.9.3",
+    "@types/nunjucks": "^3.2.6",
+    "node": "^26.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

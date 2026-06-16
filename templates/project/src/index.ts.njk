@@ -1,0 +1,16 @@
+import { createBot } from "discoflow";
+import { loadBuiltConfig } from "discoflow/config";
+import { createDiscordAdapter } from "discoflow/adapters/discord";
+import { homePage } from "./pages/home.js";
+import { auditMiddleware } from "./middlewares/audit.js";
+import { consoleSender } from "./senders/console.js";
+
+const runtimeConfig = await loadBuiltConfig();
+
+const bot = createBot({ config: runtimeConfig.bot })
+  .middleware(auditMiddleware)
+  .page(homePage)
+  .sender(consoleSender)
+  .useAdapter(createDiscordAdapter({ config: runtimeConfig.bot }));
+
+await bot.start();

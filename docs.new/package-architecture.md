@@ -14,6 +14,8 @@ The package architecture separates public contracts from Discord adapter interna
 
 Application projects should import framework contracts and helpers from the package. The package should own Discord client creation, event parsing, response dispatch, and compatibility changes.
 
+No framework module outside the Discord adapter may access the Discord API or import `discord.js` directly. Direct Discord API access is isolated to the package-owned adapter boundary.
+
 [@ref: Public API contracts](public-api-contracts.md#docs.new.public-api-contracts)
 [@ref: Security](security.md#docs.new.security)
 
@@ -75,6 +77,39 @@ Internal boundaries:
 
 The public package must document which imports are stable. Internal modules should not be treated as public API.
 
+## Discord Adapter Isolation
+
+```yaml
+section: docs.new.package-architecture.discord-adapter-isolation
+title: Discord Adapter Isolation
+status: active
+owner: "gresendesa"
+created_at: 2026-06-16
+updated_at: 2026-06-16
+tags: [architecture, discord, adapter, boundary]
+```
+
+The framework must treat Discord as an external transport behind an adapter.
+
+Rules:
+
+* Only the Discord adapter may import `discord.js`.
+* Runtime, configuration, scaffolding, templates, middleware, pages, senders, and tests should depend on stable `discoflow` contracts.
+* Application code that needs Discord connectivity should use `discoflow/adapters/discord`, not raw `discord.js`.
+* Discord events must be mapped into framework `Interaction` objects before they enter the runtime pipeline.
+* Framework `ResponsePayload` values must be sent to Discord by adapter-owned delivery code.
+* Compatibility changes in Discord or `discord.js` should be absorbed inside the adapter whenever possible.
+
+This boundary is part of the package stability strategy. It protects application code from upstream Discord API changes and keeps the public authoring model transport-neutral.
+
+```mermaid
+flowchart LR
+    App[User application] --> Runtime[discoflow runtime contracts]
+    Runtime --> Adapter[discoflow/adapters/discord]
+    Adapter --> DiscordJS[discord.js]
+    DiscordJS --> Discord[Discord API]
+```
+
 ## Extension Model
 
 ```yaml
@@ -99,4 +134,3 @@ Users extend the framework by registering components:
 * access policies
 
 Component registration must be deterministic and should support tests without connecting to Discord.
-

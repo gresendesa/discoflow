@@ -1,0 +1,11 @@
+import { describe, expect, it } from "vitest";
+import { createBot, fakeInteraction } from "discoflow";
+import { homePage } from "../src/pages/home.js";
+
+describe("home page", () => {
+  it("responds to a fake interaction", async () => {
+    const response = await createBot().page(homePage).handle(fakeInteraction("home"));
+
+    expect(response.messages[0]?.content).toContain("Hello");
+  });
+});

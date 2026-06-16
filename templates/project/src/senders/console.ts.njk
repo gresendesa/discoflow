@@ -1,0 +1,10 @@
+import type { Sender } from "discoflow";
+
+export const consoleSender: Sender = {
+  name: "console",
+  async send(response) {
+    for (const message of response.messages) {
+      console.log(message.content);
+    }
+  }
+};

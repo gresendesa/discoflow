@@ -1,0 +1,13 @@
+import { definePage } from "discoflow";
+
+export const {{ component.camel }}Page = definePage({
+  name: "{{ component.kebab }}",
+  async handle(ctx) {
+    return ctx.page("{{ component.kebab }}", {
+      title: "{{ component.title }}"
+    });
+  },
+  render(ctx, data) {
+    return ctx.response.message(data.title);
+  }
+});

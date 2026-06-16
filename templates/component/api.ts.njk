@@ -1,0 +1,11 @@
+export interface {{ component.pascal }}Api {
+  health(): Promise<boolean>;
+}
+
+export function create{{ component.pascal }}Api(): {{ component.pascal }}Api {
+  return {
+    async health() {
+      return true;
+    }
+  };
+}

@@ -1,0 +1,11 @@
+export interface ExampleApi {
+  health(): Promise<boolean>;
+}
+
+export function createExampleApi(): ExampleApi {
+  return {
+    async health() {
+      return true;
+    }
+  };
+}

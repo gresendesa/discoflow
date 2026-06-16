@@ -39,6 +39,8 @@ Required flow:
 * Runtime runs send middleware in reverse order.
 * Runtime records success, handled error, or unhandled error.
 
+Only the adapter owns the Discord event object. The runtime receives a stable `Interaction` and must not import or depend on `discord.js`.
+
 ```mermaid
 sequenceDiagram
     participant Discord
