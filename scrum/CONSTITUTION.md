@@ -1,0 +1,483 @@
+# Constitution - bots
+
+```yaml
+section: constitution
+schema: schema/constitution.schema.yaml
+title: Constitution
+project_name: bots
+status: active
+owner: "gresendesa"
+created_at: 2026-06-16
+updated_at: 2026-06-16
+tags: [governance, constitution, memory, scrum, mdbind]
+```
+
+This document defines the operating constitution for the workspace.
+
+**CRITICAL AI AGENT RULE**: AI agents operating in this workspace MUST use the `mdb` CLI engine as their primary tool to navigate, inspect, and query the project memory. Refer to the synthetic manual in `mdb.md` for command usage.
+
+## Purpose
+
+```yaml
+section: constitution.purpose
+title: Purpose
+status: active
+owner: "gresendesa"
+tags: [purpose, governance]
+```
+
+Purpose: Create a TypeScript framework that enables fast, scalable, and maintainable Discord bot development.
+
+## Non-Negotiable Rules
+
+```yaml
+section: constitution.non-negotiable-rules
+title: Non-Negotiable Rules
+status: active
+owner: "gresendesa"
+tags: [rules, governance]
+```
+
+* AI agents operating in this workspace must use the `mdb` CLI engine as the primary tool to navigate, query, and validate memory, following [@ref: mdb-manual](mdb.md#template.smd-default.mdb).
+
+* The official project memory lives under the memory root.
+
+* Memory files must use stable section metadata and references.
+
+
+## Strategic Priorities
+
+```yaml
+section: constitution.strategic-priorities
+title: Strategic Priorities
+status: active
+owner: "gresendesa"
+tags: [strategy, priorities]
+```
+
+
+* Deliver a small, real MVP first.
+
+* Favor deterministic file operations.
+
+
+## Memory Policy
+
+```yaml
+section: constitution.memory-policy
+title: Memory Policy
+status: active
+owner: "gresendesa"
+protected: true
+tags: [memory, governance]
+```
+
+* Only the owner approves changes to the constitution and memory policy.
+
+* Consolidators keep concise summaries only.
+
+* Historical records must be marked obsolete instead of deleted.
+
+
+## Naming Convention
+
+```yaml
+section: constitution.naming-convention
+title: Naming Convention
+status: active
+owner: "gresendesa"
+tags: [naming, ids, governance]
+```
+
+Stable identifiers are required for backlog items, sprints, and tasks.
+
+### Backlog Items
+
+```yaml
+section: constitution.naming-convention.backlog-items
+title: Backlog Item IDs
+status: active
+owner: "gresendesa"
+id_format: B-XXX
+example: B-001
+tags: [backlog, ids]
+```
+
+* Format: `B-XXX` (e.g. `B-001`).
+
+### Sprints
+
+```yaml
+section: constitution.naming-convention.sprints
+title: Sprint IDs
+status: active
+owner: "gresendesa"
+id_format: SPR-YYYY-NN
+example: SPR-2026-01
+tags: [sprints, ids]
+```
+
+* Format: `SPR-YYYY-NN` (e.g. `SPR-2026-01`).
+
+### Sprint Internal Tasks
+
+```yaml
+section: constitution.naming-convention.sprint-internal-tasks
+title: Sprint Internal Task IDs
+status: active
+owner: "gresendesa"
+id_format: S{N}-TXX
+example: S1-T03
+tags: [sprints, tasks, ids]
+```
+
+* Format: `S{N}-TXX` (e.g. `S1-T03`).
+
+### ID Rules
+
+```yaml
+section: constitution.naming-convention.rules
+title: ID Rules
+status: active
+owner: "gresendesa"
+rules:
+  ids_reusable: false
+  discontinued_status: obsolete
+  id_required_before_status: doing
+tags: [ids, rules]
+```
+
+* IDs cannot be reused.
+* Discontinued IDs must be marked as `obsolete`.
+* New items must have an ID before entering `doing`.
+
+## Definition of Done
+
+```yaml
+section: constitution.definition-of-done
+title: Definition of Done
+status: active
+owner: "gresendesa"
+required_checks:
+  - manual_test_documented
+  - regression_checklist_executed
+  - memory_files_updated
+  - rebuilt_container_validation
+  - explicit_po_acceptance_before_final_commit
+  - automated_tests_successful
+tags: [dod, quality, validation]
+```
+
+To mark any item as `done`:
+1. Document manual testing and run regression checklist.
+2. Update Scrum memory files.
+4. Ensure all automated tests pass.
+
+## Sprint Planning
+
+```yaml
+section: constitution.sprint-planning
+title: Sprint Planning
+status: active
+owner: "gresendesa"
+required: true
+tags: [sprint, planning, scrum]
+```
+
+Sprints must be planned with the owner. Tasks are broken down and risks calculated.
+
+### PO Priority Scale
+
+```yaml
+section: constitution.sprint-planning.po-priority-scale
+title: PO Priority Scale
+status: active
+owner: "gresendesa"
+scale:
+  1: critical
+  2: high
+  3: medium
+  4: low
+tags: [priority, planning]
+```
+
+* 1 = critical, 2 = high, 3 = medium, 4 = low.
+
+### PO Priority Rule
+
+```yaml
+section: constitution.sprint-planning.po-priority-rule
+title: PO Priority Rule
+status: active
+owner: "gresendesa"
+required_field: PO Priority
+tags: [priority, rule]
+```
+
+* No item enters a sprint without a defined PO Priority.
+
+### Task Risk Scale
+
+```yaml
+section: constitution.sprint-planning.task-risk-scale
+title: Task Risk Scale
+status: active
+owner: "gresendesa"
+scale:
+  low: 1
+  medium: 2
+  high: 3
+tags: [risk, planning]
+```
+
+* low = 1, medium = 2, high = 3.
+
+### Sprint Risk Calculation
+
+```yaml
+section: constitution.sprint-planning.sprint-risk-calculation
+title: Sprint Risk Calculation
+status: active
+owner: "gresendesa"
+method: simple_weighted_average
+classification:
+  low: "<= 1.4"
+  medium: "> 1.4 and <= 2.3"
+  high: "> 2.3"
+tags: [risk, planning]
+```
+
+* Sprint risk is the average of task risks: `<= 1.4` (low), `<= 2.3` (medium), else high.
+
+## Sprint Closing Gate
+
+```yaml
+section: constitution.sprint-closing-gate
+title: Sprint Closing Gate
+status: active
+owner: "gresendesa"
+required: true
+tags: [sprint, closing, gate, validation]
+```
+
+* Obtain explicit PO acceptance in a running environment.
+* Perform one commit per sprint.
+
+## Agent Memory Management
+
+```yaml
+section: constitution.agent-memory-management
+title: Agent Memory Management
+status: active
+owner: "gresendesa"
+memory_root: scrum/
+tags: [memory, agent, governance]
+```
+
+The `scrum/` directory holds the operational project memory.
+
+[@include: Workspace Configuration](CONSTITUTION.md#constitution.agent-memory-management.config)
+[@include: Agent Session Hooks](CONSTITUTION.md#constitution.agent-memory-management.session-hooks)
+[@include: MDBind Notation Policy](CONSTITUTION.md#constitution.agent-memory-management.mdbind-notation-policy)
+[@ref: Backlog consolidator](backlog.md#backlog)
+[@ref: Sprint consolidator](sprints.md#sprints)
+[@ref: Experience memory](experience.md#experience)
+[@ref: Decision memory](decisions.md#decisions)
+[@ref: Architecture memory](architecture.md#architecture)
+* **LLM Instructions**: [@ref: llm-instructions](instructions/LLM.md#template.smd-default.instructions) contains specific rules and guidelines for AI agents operating in this workspace.
+* **mdb CLI Manual**: [@ref: mdb-manual](mdb.md#template.smd-default.mdb) outlines command usage and navigation guidelines for AI agents.
+
+### Workspace Configuration
+
+```yaml
+section: constitution.agent-memory-management.config
+title: Workspace Configuration
+status: active
+owner: "gresendesa"
+config_file: .mdb/config.yaml
+tags: [config, governance]
+```
+
+Config resides in `.mdb/config.yaml` to store variables and memory root path.
+
+### Agent Session Hooks
+
+```yaml
+section: constitution.agent-memory-management.session-hooks
+title: Agent Session Hooks
+status: active
+owner: "gresendesa"
+required: true
+tags: [hooks, security, governance]
+```
+
+Hooks are injected into agent entrypoint files (e.g. `AGENTS.md`) pointing to this constitution. Agents must verify the 5-word secret phrase.
+
+### MDBind Notation Policy
+
+```yaml
+section: constitution.agent-memory-management.mdbind-notation-policy
+title: MDBind Notation Policy
+status: active
+owner: "gresendesa"
+tool: mdbind
+repository: https://github.com/gresendesa/mdbind
+required: true
+tags: [mdbind, graph, memory, links]
+```
+
+Markdown files must use YAML metadata blocks and link sections using `@ref` or `@include`. Run `mdb validate` before closing sprints.
+
+### Backlog Consolidator
+
+```yaml
+section: constitution.agent-memory-management.backlog
+title: Backlog Consolidator
+status: active
+owner: "gresendesa"
+path: scrum/backlog.md
+tags: [backlog, memory]
+```
+
+* Path: `scrum/backlog.md`. Summarizes all backlog items.
+
+### Backlog Item Details
+
+```yaml
+section: constitution.agent-memory-management.backlog-items
+title: Backlog Item Details
+status: active
+owner: "gresendesa"
+path: scrum/backlog/B-XXX.md
+tags: [backlog, memory, details]
+```
+
+* Path: `scrum/backlog/B-XXX.md` for each item.
+
+### Sprint Consolidator
+
+```yaml
+section: constitution.agent-memory-management.sprints
+title: Sprint Consolidator
+status: active
+owner: "gresendesa"
+path: scrum/sprints.md
+tags: [sprints, memory]
+```
+
+* Path: `scrum/sprints.md`. Summarizes all sprints.
+
+### Sprint Details
+
+```yaml
+section: constitution.agent-memory-management.sprint-details
+title: Sprint Details
+status: active
+owner: "gresendesa"
+path: scrum/sprints/SPR-YYYY-NN.md
+tags: [sprints, memory, details]
+```
+
+* Path: `scrum/sprints/SPR-YYYY-NN.md` for each sprint.
+
+### Architecture Memory
+
+```yaml
+section: constitution.agent-memory-management.architecture
+title: Architecture Memory
+status: active
+owner: "gresendesa"
+path: scrum/architecture.md
+tags: [architecture, memory]
+```
+
+* Path: `scrum/architecture.md`. Records system design/integration contracts.
+
+### Experience Memory
+
+```yaml
+section: constitution.agent-memory-management.experience
+title: Experience Memory
+status: active
+owner: "gresendesa"
+path: scrum/experience.md
+tags: [experience, retrospective, incident, memory]
+```
+
+* Path: `scrum/experience.md`. Records retrospectives and incident reports.
+
+### Decision Memory
+
+```yaml
+section: constitution.agent-memory-management.decisions
+title: Decision Memory
+status: active
+owner: "gresendesa"
+path: scrum/decisions.md
+tags: [decisions, governance, memory]
+```
+
+* Path: `scrum/decisions.md`. Logs process and memory governance choices.
+
+### History Rule
+
+```yaml
+section: constitution.agent-memory-management.history
+title: History Rule
+status: active
+owner: "gresendesa"
+history_deletion_allowed: false
+obsolete_required_fields: [date, reason]
+tags: [history, governance]
+```
+
+* History must not be deleted. Old records are marked `obsolete` with date and reason.
+
+## Record Standard
+
+```yaml
+section: constitution.record-standard
+title: Record Standard
+status: active
+owner: "gresendesa"
+required_fields:
+  - status
+  - owner
+  - created_at
+  - updated_at
+tags: [records, metadata]
+```
+
+All `scrum/` files must declare `status`, `owner`, `created_at`, and `updated_at`.
+
+### Default Statuses
+
+```yaml
+section: constitution.record-standard.statuses
+title: Default Statuses
+status: active
+owner: "gresendesa"
+statuses:
+  - todo
+  - doing
+  - blocked
+  - done
+  - obsolete
+tags: [status, records]
+```
+
+* Statuses: `todo`, `doing`, `blocked`, `done`, `obsolete`.
+
+## Validity and Changes
+
+```yaml
+section: constitution.validity-and-changes
+title: Validity and Changes
+status: active
+owner: "gresendesa"
+effective: immediately
+change_approval_required_by: owner
+tags: [governance, changes]
+```
+
+This constitution is effective immediately. Changes require owner approval.

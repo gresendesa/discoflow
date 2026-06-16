@@ -1,0 +1,14 @@
+memory_root: scrum
+templates:
+  profile: standard
+  package: smd-default
+  version: 0.1.0
+project:
+  name: bots
+  owner: gresendesa
+  language: en
+  timezone: null
+context_anchoring:
+  secret_phrase: island dolphin oasis clover stable
+  hooked_files:
+  - AGENTS.md
